@@ -1,0 +1,67 @@
+# XcodeGen spec for the iOS app. The .xcodeproj is generated, never committed:
+#   brew install xcodegen && cd App && xcodegen
+name: ColorGame
+options:
+  bundleIdPrefix: com.egenesio
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+packages:
+  ColorEngine:
+    path: ..
+
+settings:
+  base:
+    # CI adds the run number to the build number (testflight.yml): 1.<run>
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  ColorGame:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: ColorEngine
+        product: ColorEngine
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Color Game
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: Background
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.egenesio.colorgame
+        PRODUCT_NAME: ColorGame
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  ColorGame:
+    build:
+      targets:
+        ColorGame: all
+    run:
+      config: Debug
+    archive:
+      config: Release
