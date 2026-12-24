@@ -49,7 +49,9 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", systemImage: "checkmark") { dismiss() }
+                    Button { dismiss() } label: {
+                        Label("Done", systemImage: "checkmark").onAccent()
+                    }
                 }
             }
         }

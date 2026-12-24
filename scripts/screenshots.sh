@@ -88,4 +88,4 @@ small=$(simulator 'iPhone SE.*' || true)
 shoot "$small" small large dark "$home" "$play"
 shoot "$(simulator 'iPhone \d+ Pro Max')" max large dark "$home" "$play"
 # Largest accessibility text size.
-shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "$home" "$play"
+shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "$home" "$play" "${shots[3]}"

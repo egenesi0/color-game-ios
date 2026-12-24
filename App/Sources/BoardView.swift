@@ -15,7 +15,7 @@ struct BoardView: View {
             ForEach(0..<board.size, id: \.self) { row in
                 GridRow {
                     ForEach(0..<board.size, id: \.self) { col in
-                        tile(row * board.size + col, row: row, col: col)
+                        tile(row * board.size + col, row: row, col: col, gap: gap)
                     }
                 }
             }
@@ -24,15 +24,18 @@ struct BoardView: View {
     }
 
     @ViewBuilder
-    private func tile(_ index: Int, row: Int, col: Int) -> some View {
-        let shape = RoundedRectangle(cornerRadius: board.size <= 4 ? 16 : 10, style: .continuous)
+    private func tile(_ index: Int, row: Int, col: Int, gap: CGFloat) -> some View {
+        let shape = TileShape(maxRadius: board.size <= 4 ? 16 : 10)
+        // The marks sit in the gap around the tile, so they never cover its colour.
+        let line = min(3, gap * 0.6)
+        let ring = shape.inset(by: -line)
         let fill = shape.fill(Color(board.color(at: index)))
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 if highlightOdd && index == board.oddIndex {
-                    shape.strokeBorder(Color.primary, lineWidth: 3)
+                    ring.strokeBorder(Color.primary, lineWidth: line)
                 } else if index == tappedIndex {
-                    shape.strokeBorder(Color.danger, style: StrokeStyle(lineWidth: 3, dash: [6, 4]))
+                    ring.strokeBorder(Color.danger, style: StrokeStyle(lineWidth: line, dash: [line * 2, line * 1.3]))
                 }
             }
         if let onTap {
@@ -42,6 +45,22 @@ struct BoardView: View {
         } else {
             fill.accessibilityHidden(true)
         }
+    }
+}
+
+/// A rounded square whose corners shrink with it, so tiles on a small board don't turn into circles.
+private struct TileShape: InsettableShape {
+    let maxRadius: CGFloat
+    var inset: CGFloat = 0
+
+    func path(in rect: CGRect) -> Path {
+        let radius = min(maxRadius, min(rect.width, rect.height) * 0.26)
+        return Path(roundedRect: rect.insetBy(dx: inset, dy: inset), cornerRadius: max(0, radius - inset),
+                    style: .continuous)
+    }
+
+    func inset(by amount: CGFloat) -> TileShape {
+        TileShape(maxRadius: maxRadius, inset: inset + amount)
     }
 }
 
