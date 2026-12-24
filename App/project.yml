@@ -19,6 +19,8 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
+    # Lists the texts found in the code, for scripts/strings.sh
+    SWIFT_EMIT_LOC_STRINGS: YES
 
 targets:
   ColorGame:
@@ -35,6 +37,10 @@ targets:
       properties:
         CFBundleDisplayName: Color Game
         CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, it, fr, de, es, ja]
+        # Settings > Apps > Color Game always has a Language row, not only for people who
+        # have added a second language to their iPhone.
+        UIPrefersShowingLanguageSettings: true
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false

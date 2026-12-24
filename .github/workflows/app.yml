@@ -16,7 +16,7 @@ jobs:
   build:
     name: Simulator build + screenshots
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +35,9 @@ jobs:
           -derivedDataPath build
           CODE_SIGNING_ALLOWED=NO
           build
+
+      - name: Check the translations
+        run: scripts/strings.sh build build/Build/Products/Debug-iphonesimulator/ColorGame.app
 
       - name: Check the app icon and render its styles
         run: scripts/icon.sh build/Build/Products/Debug-iphonesimulator/ColorGame.app screenshots

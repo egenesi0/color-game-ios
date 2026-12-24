@@ -129,3 +129,13 @@ shoot "$small" small large dark "$home" "$play"
 shoot "$(simulator 'iPhone \d+ Pro Max')" max large dark "$home" "$play"
 # Largest accessibility text size.
 shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "$home" "$play" "${shots[3]}"
+# Each translation, on the screens with the longest texts.
+shoot "$(simulator 'iPhone \d+ Pro')" language large light \
+  "it-home|-screen home -AppleLanguages (it) -AppleLocale it_IT" \
+  "it-settings|-screen settings -AppleLanguages (it) -AppleLocale it_IT" \
+  "fr-over|-screen over -seed 3 -demoMoves 12 -AppleLanguages (fr) -AppleLocale fr_FR" \
+  "fr-settings|-screen settings -AppleLanguages (fr) -AppleLocale fr_FR" \
+  "de-over|-screen over -seed 3 -demoMoves 12 -AppleLanguages (de) -AppleLocale de_DE" \
+  "es-over|-screen over -seed 3 -demoMoves 12 -AppleLanguages (es) -AppleLocale es_ES" \
+  "ja-home|-screen home -AppleLanguages (ja) -AppleLocale ja_JP" \
+  "ja-settings|-screen settings -AppleLanguages (ja) -AppleLocale ja_JP"
