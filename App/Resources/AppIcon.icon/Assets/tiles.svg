@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDFCF0"/><stop offset="1" stop-color="#C5F3E8"/></linearGradient>
-    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97DFE1"/><stop offset="1" stop-color="#8FD7D9"/></linearGradient>
-    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65C0D9"/><stop offset="1" stop-color="#5CB8D1"/></linearGradient>
-    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DE4DC"/><stop offset="1" stop-color="#95DCD4"/></linearGradient>
-    <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31A5CE"/><stop offset="1" stop-color="#269DC6"/></linearGradient>
-    <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68CCCD"/><stop offset="1" stop-color="#5FC4C5"/></linearGradient>
-    <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21ACC8"/><stop offset="1" stop-color="#0DA4C0"/></linearGradient>
-    <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E87BD"/><stop offset="1" stop-color="#127FB1"/></linearGradient>
+    <linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE8E4"/><stop offset="1" stop-color="#8ADDDC"/></linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86DCE4"/><stop offset="1" stop-color="#75D0DC"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72CBE6"/><stop offset="1" stop-color="#60BEDD"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#84DDDC"/><stop offset="1" stop-color="#73D1D2"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB9E2"/><stop offset="1" stop-color="#4CACD8"/></linearGradient>
+    <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CCFD6"/><stop offset="1" stop-color="#5BC2CC"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56BCDC"/><stop offset="1" stop-color="#45AFD2"/></linearGradient>
+    <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48A6DA"/><stop offset="1" stop-color="#3899CF"/></linearGradient>
   </defs>
-  <rect x="176" y="176" width="192" height="192" rx="48" fill="url(#g0)"/>
-  <rect x="416" y="176" width="192" height="192" rx="48" fill="url(#g1)"/>
-  <rect x="656" y="176" width="192" height="192" rx="48" fill="url(#g2)"/>
-  <rect x="176" y="416" width="192" height="192" rx="48" fill="url(#g3)"/>
-  <rect x="656" y="416" width="192" height="192" rx="48" fill="url(#g5)"/>
-  <rect x="176" y="656" width="192" height="192" rx="48" fill="url(#g6)"/>
-  <rect x="416" y="656" width="192" height="192" rx="48" fill="url(#g7)"/>
-  <rect x="656" y="656" width="192" height="192" rx="48" fill="url(#g8)"/>
+  <rect x="104" y="104" width="248" height="248" rx="64" fill="url(#g0)"/>
+  <rect x="388" y="104" width="248" height="248" rx="64" fill="url(#g1)"/>
+  <rect x="672" y="104" width="248" height="248" rx="64" fill="url(#g2)"/>
+  <rect x="104" y="388" width="248" height="248" rx="64" fill="url(#g3)"/>
+  <rect x="672" y="388" width="248" height="248" rx="64" fill="url(#g5)"/>
+  <rect x="104" y="672" width="248" height="248" rx="64" fill="url(#g6)"/>
+  <rect x="388" y="672" width="248" height="248" rx="64" fill="url(#g7)"/>
+  <rect x="672" y="672" width="248" height="248" rx="64" fill="url(#g8)"/>
 </svg>
