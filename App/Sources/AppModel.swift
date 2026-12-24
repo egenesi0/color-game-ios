@@ -47,6 +47,7 @@ final class AppModel {
         summary = nil
         screen = .play
         s.start()
+        Sounds.shared.prepare()
     }
 
     /// Leaves a running game without counting it.
@@ -68,8 +69,27 @@ final class AppModel {
         summary = GameSummary(reason: reason, score: game.score, level: game.level, maxGridSize: game.maxGridSize,
                               previousBest: result.previousBest, isNewBest: result.isNewBest,
                               board: game.board, tappedIndex: game.tappedIndex)
-        Haptics.gameOver(newBest: result.isNewBest)
-        screen = .over
+        Haptics.gameOver()
+        if reason == .wrongTile {
+            Sounds.shared.play(.wrong)
+        } else if !result.isNewBest {
+            Sounds.shared.play(.timeUp)
+        }
+        guard !Launch.isScreenshot else {
+            screen = .over
+            return
+        }
+        // The game is already saved; leave the board up a moment to show the odd tile.
+        let finished = session
+        Task {
+            try? await Task.sleep(for: .milliseconds(900))
+            guard session === finished, screen == .play else { return }
+            screen = .over
+            if result.isNewBest {
+                Haptics.newBest()
+                Sounds.shared.play(.newBest)
+            }
+        }
     }
 
     private func save() {

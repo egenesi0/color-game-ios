@@ -36,6 +36,9 @@ jobs:
           CODE_SIGNING_ALLOWED=NO
           build
 
+      - name: Check the app icon and render its styles
+        run: scripts/icon.sh build/Build/Products/Debug-iphonesimulator/ColorGame.app screenshots
+
       - name: Screenshots
         run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/ColorGame.app screenshots
 

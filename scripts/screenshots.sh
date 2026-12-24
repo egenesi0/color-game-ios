@@ -60,6 +60,10 @@ shoot() {
       xcrun simctl io "$udid" screenshot "$out/$label-$appearance-$name.png" >/dev/null
       echo "$out/$label-$appearance-$name.png"
     done
+    # Back on the Home Screen, with the app's icon.
+    xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
+    sleep 3
+    xcrun simctl io "$udid" screenshot "$out/$label-$appearance-0-icon.png" >/dev/null
   done
   xcrun simctl shutdown "$udid" || true
 }
@@ -73,6 +77,7 @@ shots=(
   "4-over|-screen over -seed 3 -demoMoves 12"
   "5-colorblind|-screen play -seed 5 -demoMoves 14 -colorblind YES"
   "6-settings|-screen settings"
+  "7-accent|-screen play -seed 8 -demoMoves 3 -accent violet"
 )
 
 # The main set on a 6.3" Pro, light and dark.

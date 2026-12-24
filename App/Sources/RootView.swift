@@ -3,11 +3,14 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Settings.appearanceKey) private var appearance: Appearance = .system
+    @AppStorage(Settings.accentKey) private var accent: Accent = .teal
 
     var body: some View {
         @Bindable var model = model
         ZStack {
             Color.appBackground.ignoresSafeArea()
+            WindowAppearance(appearance: appearance).accessibilityHidden(true)
             switch model.screen {
             case .home:
                 HomeView()
@@ -25,6 +28,7 @@ struct RootView: View {
             }
         }
         .animation(.easeOut(duration: 0.2), value: model.screen)
+        .tint(accent.color)
         .sheet(isPresented: $model.showSettings) {
             SettingsView()
         }

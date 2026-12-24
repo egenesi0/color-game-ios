@@ -9,8 +9,8 @@ The web game lives in [egenesi0/color-game](https://github.com/egenesi0/color-ga
 | Milestone | What | State |
 | --- | --- | --- |
 | M0 | `ColorEngine`: the game rules in Swift (boards, timer, scoring, stats, colorblind mode), with tests | done |
-| M1 | App skeleton (home, play, game over, settings), CI screenshots, TestFlight | in progress |
-| M2 | Look and feel: accent colours, themes, sounds, animations | |
+| M1 | App skeleton (home, play, game over, settings), CI screenshots, TestFlight | done |
+| M2 | Look and feel: accent colours, themes, sounds, animations, Liquid Glass icon | in progress |
 | M3 | Languages (en, it, fr, de, es, ja) | |
 | M4 | App Store release | |
 
@@ -24,6 +24,7 @@ A Swift package with no UIKit or SwiftUI, so it builds and tests on Linux too.
 | `Game.swift` | one game: 60 seconds, +1 second per right tap, a wrong tap ends it |
 | `Stats.swift` | best, games played, average |
 | `Colorblind.swift` | the odd tile differs only in OKLab lightness (`native/colorblind.js` in color-game-mobile) |
+| `Tones.swift` | the sounds, synthesised as WAV data (`native/sounds.js` in color-game-mobile) |
 | `Random.swift` | a seedable generator for tests and screenshots |
 
 ## Development
@@ -40,6 +41,10 @@ The app needs Xcode 26 and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 brew install xcodegen
 cd App && xcodegen && open ColorGame.xcodeproj
 ```
+
+## App icon
+
+`App/Resources/AppIcon.icon` is an Icon Composer document: `icon.json` plus one SVG for the odd tile and one for the other eight. The system adds the glass, highlights and shadows and makes the dark, clear and tinted styles, so the SVGs stay flat. The App workflow renders every style into the **screenshots** artifact (`icon-*.png`).
 
 ## CI
 

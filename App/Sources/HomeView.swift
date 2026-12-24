@@ -42,6 +42,7 @@ struct HomeView: View {
                 Label("Start", systemImage: "play.fill")
                     .font(.title3.weight(.semibold))
                     .frame(maxWidth: .infinity)
+                    .onAccent()
             }
             .buttonStyle(.glassProminent)
             .controlSize(.extraLarge)
@@ -51,7 +52,11 @@ struct HomeView: View {
     }
 }
 
+/// A small board whose odd tile slowly fades lighter and back.
 private struct DecoGrid: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var lighter = false
+
     var body: some View {
         Grid(horizontalSpacing: 8, verticalSpacing: 8) {
             ForEach(0..<4, id: \.self) { row in
@@ -59,12 +64,17 @@ private struct DecoGrid: View {
                     ForEach(0..<4, id: \.self) { col in
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(Deco.color(row * 4 + col))
+                            .opacity(row * 4 + col == Deco.oddIndex ? (lighter ? 0.35 : 0.65) : 1)
                             .aspectRatio(1, contentMode: .fit)
                     }
                 }
             }
         }
         .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion, !Launch.isScreenshot else { return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { lighter = true }
+        }
     }
 }
 
