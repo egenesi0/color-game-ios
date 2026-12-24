@@ -1,7 +1,9 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @AppStorage(Settings.hapticsKey) private var haptics = true
     @AppStorage(Settings.colorblindKey) private var colorblind = false
     @AppStorage(Settings.soundsKey) private var sounds = true
@@ -33,6 +35,7 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 4)
                     Toggle("Colorblind mode", systemImage: "eye", isOn: $colorblind)
+                    languageRow
                 } header: {
                     Text("Look")
                 } footer: {
@@ -59,6 +62,34 @@ struct SettingsView: View {
         .onChange(of: sounds) { _, on in
             if on { Sounds.shared.play(.correct) }
         }
+    }
+
+    /// Opens the app's page in the Settings app, where iOS has the per-app language.
+    private var languageRow: some View {
+        Button {
+            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+        } label: {
+            LabeledContent {
+                HStack(spacing: 4) {
+                    Text(Self.languageName)
+                    Image(systemName: "arrow.up.forward").imageScale(.small).accessibilityHidden(true)
+                }
+                .foregroundStyle(Color.textSecondary)
+            } label: {
+                Label {
+                    Text("Language").foregroundStyle(Color.primary)
+                } icon: {
+                    Image(systemName: "globe").foregroundStyle(.tint)
+                }
+            }
+        }
+    }
+
+    /// The language the app is shown in, in that language: "Italiano".
+    private static var languageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 
     private static var version: String {
