@@ -4,6 +4,10 @@ import SwiftUI
 struct GameOverView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Settings.colorblindKey) private var colorblind = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var shownScore = 0
+    @State private var revealed = false
     let summary: GameSummary
 
     var body: some View {
@@ -22,31 +26,44 @@ struct GameOverView: View {
             ScrollView {
                 VStack(spacing: 24) {
                     header
-                    details
-                    missed
+                    details.modifier(Reveal(shown: revealed, delay: 0.15, moves: !reduceMotion))
+                    missed.modifier(Reveal(shown: revealed, delay: 0.27, moves: !reduceMotion))
                 }
                 .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
 
-            HStack(spacing: 12) {
-                Button {
-                    model.goHome()
-                } label: {
-                    Text("Home").font(.headline).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glass)
-                Button {
-                    model.startGame()
-                } label: {
-                    Text("Play again").font(.headline).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glassProminent)
-            }
-            .controlSize(.extraLarge)
+            buttons
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 8)
+        .onAppear {
+            revealed = true
+            // Counts up to the score.
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.8)) { shownScore = summary.score }
+        }
+    }
+
+    /// Side by side, or stacked at the accessibility text sizes, where half a row is too narrow.
+    private var buttons: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Button {
+                model.goHome()
+            } label: {
+                Text("Home").font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            Button {
+                model.startGame()
+            } label: {
+                Text("Play again").font(.headline).frame(maxWidth: .infinity).onAccent()
+            }
+            .buttonStyle(.glassProminent)
+        }
+        .controlSize(.extraLarge)
     }
 
     private var header: some View {
@@ -54,10 +71,13 @@ struct GameOverView: View {
             Text(summary.reason == .time ? LocalizedStringKey("Time's up") : LocalizedStringKey("Wrong tile"))
                 .font(.headline)
                 .foregroundStyle(Color.textSecondary)
-            Text(summary.score, format: .number)
+            Text(shownScore, format: .number)
                 .font(.digits(88))
+                .contentTransition(.numericText(value: Double(shownScore)))
+                .accessibilityLabel(Text(summary.score, format: .number))
             if summary.isNewBest {
                 Label("New best", systemImage: "trophy.fill")
+                    .symbolEffect(.bounce, value: revealed)
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
@@ -111,5 +131,19 @@ struct GameOverView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.card, in: .rect(cornerRadius: 18, style: .continuous))
+    }
+}
+
+/// Fades a card in and slides it up into place.
+private struct Reveal: ViewModifier {
+    let shown: Bool
+    let delay: Double
+    let moves: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown ? 1 : 0)
+            .offset(y: shown || !moves ? 0 : 24)
+            .animation(.smooth(duration: 0.45).delay(delay), value: shown)
     }
 }

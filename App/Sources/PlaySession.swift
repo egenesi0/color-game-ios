@@ -35,10 +35,14 @@ final class PlaySession {
         clock = nil
     }
 
-    func tap(_ index: Int) {
-        guard !isPaused else { return }
+    /// `turn` is the score when the tapped board was drawn: a late tap on the board before never
+    /// counts against the new one.
+    func tap(_ index: Int, turn: Int) {
+        guard !isPaused, turn == game.score else { return }
         switch game.tap(index, using: &rng) {
-        case .correct: Haptics.correct()
+        case .correct:
+            Haptics.correct()
+            Sounds.shared.play(.correct)
         case .wrong: end()
         case .ignored: break
         }
@@ -75,7 +79,9 @@ final class PlaySession {
 
     private func tick() {
         switch game.tick() {
-        case .low: Haptics.tick()
+        case let .low(seconds):
+            Haptics.tick()
+            Sounds.shared.play(seconds <= 3 ? .lastTick : .tick)
         case .timeUp: end()
         case .tick, .ignored: break
         }

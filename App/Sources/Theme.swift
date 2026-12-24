@@ -4,7 +4,7 @@ import UIKit
 
 /// The app's colours (same as the web game and the Android app). Each has a light and a dark value.
 extension Color {
-    private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
+    static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in
             let v = traits.userInterfaceStyle == .dark ? dark : light
             return UIColor(red: CGFloat((v >> 16) & 0xff) / 255, green: CGFloat((v >> 8) & 0xff) / 255,
@@ -40,7 +40,6 @@ enum Deco {
 
     static func color(_ i: Int) -> Color {
         let v = tiles[i]
-        let c = Color(RGB(Int((v >> 16) & 0xff), Int((v >> 8) & 0xff), Int(v & 0xff)))
-        return i == oddIndex ? c.opacity(0.6) : c
+        return Color(RGB(Int((v >> 16) & 0xff), Int((v >> 8) & 0xff), Int(v & 0xff)))
     }
 }

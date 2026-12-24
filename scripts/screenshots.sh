@@ -37,6 +37,46 @@ for t in sorted(data["devicetypes"], key=lambda t: t["name"], reverse=True):
 ' "$1" "$runtime"
 }
 
+# Prints "blank" if the picture is one flat colour between the status bar and the home indicator,
+# else "drawn". Blank means the app hasn't drawn its screen yet.
+look() {
+  local bmp
+  bmp="$(mktemp -d)/shot.bmp"
+  sips -s format bmp -z 400 200 "$1" --out "$bmp" >/dev/null
+  python3 -c '
+import struct, sys
+data = open(sys.argv[1], "rb").read()
+start = struct.unpack_from("<I", data, 10)[0]
+width, height = struct.unpack_from("<ii", data, 18)
+size = struct.unpack_from("<H", data, 28)[0] // 8
+stride = (width * size + 3) // 4 * 4
+rows = range(abs(height))
+if height > 0:
+    rows = rows[::-1]  # stored bottom up
+low, high = [255] * 3, [0] * 3
+for y in rows[abs(height) // 10 : abs(height) * 19 // 20]:
+    row = data[start + y * stride : start + y * stride + width * size]
+    for c in range(3):
+        channel = row[c::size]
+        low[c], high[c] = min(low[c], min(channel)), max(high[c], max(channel))
+print("blank" if max(h - l for h, l in zip(high, low)) < 10 else "drawn")
+' "$bmp"
+}
+
+# $1 udid, $2 file. Slow runners can still be on the launch screen, so a blank picture is retaken.
+capture() {
+  local try state
+  for try in 1 2 3 4 5; do
+    xcrun simctl io "$1" screenshot "$2" >/dev/null
+    state=$(look "$2")
+    [ "$state" = blank ] || return 0
+    echo "$2 is blank (try $try)"
+    sleep 4
+  done
+  echo "::error::$2 stayed blank"
+  return 1
+}
+
 # $1 udid, $2 label, $3 content size, $4 appearances, $5... shots ("name|args")
 shoot() {
   local udid="$1" label="$2" size="$3" appearances="$4"; shift 4
@@ -57,9 +97,13 @@ shoot() {
       # shellcheck disable=SC2086
       xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null
       sleep 4
-      xcrun simctl io "$udid" screenshot "$out/$label-$appearance-$name.png" >/dev/null
+      capture "$udid" "$out/$label-$appearance-$name.png"
       echo "$out/$label-$appearance-$name.png"
     done
+    # Back on the Home Screen, with the app's icon.
+    xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
+    sleep 3
+    xcrun simctl io "$udid" screenshot "$out/$label-$appearance-0-icon.png" >/dev/null
   done
   xcrun simctl shutdown "$udid" || true
 }
@@ -73,6 +117,7 @@ shots=(
   "4-over|-screen over -seed 3 -demoMoves 12"
   "5-colorblind|-screen play -seed 5 -demoMoves 14 -colorblind YES"
   "6-settings|-screen settings"
+  "7-accent|-screen play -seed 8 -demoMoves 3 -accent violet"
 )
 
 # The main set on a 6.3" Pro, light and dark.
@@ -83,4 +128,4 @@ small=$(simulator 'iPhone SE.*' || true)
 shoot "$small" small large dark "$home" "$play"
 shoot "$(simulator 'iPhone \d+ Pro Max')" max large dark "$home" "$play"
 # Largest accessibility text size.
-shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "$home" "$play"
+shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "$home" "$play" "${shots[3]}"

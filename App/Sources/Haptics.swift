@@ -15,13 +15,13 @@ enum Haptics {
         UISelectionFeedbackGenerator().selectionChanged()
     }
 
-    static func gameOver(newBest: Bool) {
+    static func gameOver() {
         guard enabled else { return }
-        UINotificationFeedbackGenerator().notificationOccurred(newBest ? .success : .error)
+        UINotificationFeedbackGenerator().notificationOccurred(.error)
     }
-}
 
-enum Settings {
-    static let hapticsKey = "haptics"
-    static let colorblindKey = "colorblind"
+    static func newBest() {
+        guard enabled else { return }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
 }
