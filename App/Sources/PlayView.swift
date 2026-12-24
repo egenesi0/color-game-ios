@@ -19,6 +19,8 @@ struct PlayView: View {
                 Spacer()
                 Text("Level \(session.game.level)")
                     .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                 Spacer()
                 Button("Pause", systemImage: "pause.fill") { session.pause() }
                     .labelStyle(.iconOnly)

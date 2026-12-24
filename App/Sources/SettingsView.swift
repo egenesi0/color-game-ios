@@ -48,10 +48,10 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: {
-                        Label("Done", systemImage: "checkmark").onAccent()
-                    }
+                // Not .confirmationAction: that fills the button with the accent and draws a pale
+                // checkmark on it, which is hard to see in dark mode.
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done", systemImage: "checkmark") { dismiss() }
                 }
             }
         }

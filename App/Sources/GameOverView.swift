@@ -5,6 +5,7 @@ struct GameOverView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Settings.colorblindKey) private var colorblind = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var shownScore = 0
     @State private var revealed = false
     let summary: GameSummary
@@ -32,21 +33,7 @@ struct GameOverView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
 
-            HStack(spacing: 12) {
-                Button {
-                    model.goHome()
-                } label: {
-                    Text("Home").font(.headline).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glass)
-                Button {
-                    model.startGame()
-                } label: {
-                    Text("Play again").font(.headline).frame(maxWidth: .infinity).onAccent()
-                }
-                .buttonStyle(.glassProminent)
-            }
-            .controlSize(.extraLarge)
+            buttons
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 8)
@@ -55,6 +42,28 @@ struct GameOverView: View {
             // Counts up to the score.
             withAnimation(reduceMotion ? nil : .snappy(duration: 0.8)) { shownScore = summary.score }
         }
+    }
+
+    /// Side by side, or stacked at the accessibility text sizes, where half a row is too narrow.
+    private var buttons: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Button {
+                model.goHome()
+            } label: {
+                Text("Home").font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            Button {
+                model.startGame()
+            } label: {
+                Text("Play again").font(.headline).frame(maxWidth: .infinity).onAccent()
+            }
+            .buttonStyle(.glassProminent)
+        }
+        .controlSize(.extraLarge)
     }
 
     private var header: some View {
